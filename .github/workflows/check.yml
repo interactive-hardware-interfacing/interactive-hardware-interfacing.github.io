@@ -1,0 +1,28 @@
+name: Checks
+
+# Runs on every push and pull request: the landing page loads without script
+# errors or third-party requests, and every demo card links where it should.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  page:
+    name: Landing page in Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - name: Browser
+        # GitHub's Ubuntu image has Google Chrome; fetch Playwright's Chromium only if it ever doesn't.
+        run: command -v google-chrome || python -m playwright install --with-deps chromium
+      - name: Cards, links, fonts from fonts/, no third-party requests
+        run: python tests/page_test.py

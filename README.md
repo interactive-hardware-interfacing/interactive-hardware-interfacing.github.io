@@ -25,6 +25,12 @@ them; keep those lines close to what the tools really print.
 
 Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
 
+## Checks
+
+`.github/workflows/check.yml` runs `python tests/page_test.py` on every push:
+the page in headless Chrome, every demo card with an Open link, fonts from
+`fonts/`, and no script errors or requests to another site.
+
 ## Conventions for tool repos
 
 - One tool per repository, one `index.html` at the root (or under `docs/`).
@@ -32,3 +38,7 @@ Settings → Pages → Source: *Deploy from a branch*, branch `main`, folder `/ 
 - A plain-text serial protocol documented in a `PROTOCOL.md`.
 - A demo mode that works with no hardware attached.
 - Say on the page that Chrome or Edge is required for the hardware link.
+- No third-party requests: fonts are self-hosted in `fonts/` (copy the folder
+  from any demo and link `fonts/fonts.css`).
+- A `tests/` folder and `.github/workflows/check.yml` (static checks, the
+  firmware on a simulated radio where there is one, the page in Chrome).

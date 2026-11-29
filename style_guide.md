@@ -124,7 +124,7 @@ The voice is plain and a little dry. Say what the thing does, not how exciting i
 
 ## Layout and typography
 
-- **Fonts:** Atkinson Hyperlegible for text, Spline Sans Mono for code, chips, tags, labels and the terminal. Both load from Google Fonts in the `<head>`. Mono is used for anything that reads as a label or a value; sans for anything that reads as a sentence.
+- **Fonts:** Atkinson Hyperlegible for text, Spline Sans Mono for code, chips, tags, labels and the terminal. Both are self-hosted in `fonts/` (latin and latin-ext subsets, OFL-1.1) and loaded by `fonts/fonts.css`, so pages make no third-party requests and work offline. Each demo repo carries its own copy of `fonts/`. Mono is used for anything that reads as a label or a value; sans for anything that reads as a sentence.
 - **Width:** content caps at `--max: 1080px` with 24px side padding.
 - **Radius:** `--radius: 12px` on cards, panels and the terminal; 9px on buttons; pills on chips.
 - **Card grid:** `auto-fill, minmax(300px, 1fr)`, so three across on desktop, two on tablet, one on phone.
