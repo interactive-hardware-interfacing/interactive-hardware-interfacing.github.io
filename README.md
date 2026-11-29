@@ -3,22 +3,23 @@
 The hub page for the organization, served at
 https://interactive-hardware-interfacing.github.io/
 
-One static file. To add a tool, add an entry to the `TOOLS` array at the
-bottom of `index.html`:
+One static file. Tools are listed from three arrays in the script at the
+bottom of `index.html`: `wireless` (the numbered demo cards), `lab` and `sim`
+(wide cards). To add a tool, add an entry to the right one:
 
 ```js
 {
+  slug: 'repo-name',          // becomes …github.io/repo-name/ and the Source link
   name: 'Tool name',
-  repo: 'repo-name',          // becomes the URL: …github.io/repo-name/
-  blurb: 'One or two sentences.',
-  hardware: 'What you plug in',
-  api: 'Web Serial' | 'WebUSB' | 'Pure JS',
-  state: 'ready' | 'soon' | 'planned',
+  teaches: '<b>Headline.</b> One or two sentences.',   // HTML allowed
+  hw: 'What you plug in',
+  nodemo: true,               // optional: hides the "demo mode" chip (no simulator)
 }
 ```
 
-`ready` tools get an **Open tool** button pointing at their project site;
-`soon` tools link to their source only; `planned` tools are listed without links.
+Every card gets an **Open ▶** button (the project site) and a **Source**
+button. The terminal in the hero cycles through the `sessions` array below
+them; keep those lines close to what the tools really print.
 
 ## Publishing
 
