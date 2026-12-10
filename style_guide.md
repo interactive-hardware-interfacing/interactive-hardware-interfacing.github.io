@@ -10,12 +10,13 @@ The companion org profile README lives in the `.github` repo at `profile/README.
 
 ## Color rules
 
-The page is grayscale with four accents, and each accent has exactly one meaning. The pops work because they are scarce; a new element gets a color only if it fits one of these jobs.
+The page is grayscale with five accents, and each accent has exactly one meaning. The pops work because they are scarce; a new element gets a color only if it fits one of these jobs.
 
 | Accent | Meaning | Where it appears |
 | --- | --- | --- |
 | Cyan | The **Wireless communication** track, and the site's lead accent | Hero eyebrow and the word *browser*, primary buttons, wireless section swatch, wireless hardware chips, wireless Open buttons, wireless card hover border, footer link hover, the *students* tag |
 | Yellow | The **Electronics lab** track | Lab section swatch, lab hardware chips, lab Open buttons, lab card hover border, the *instructors* tag |
+| Violet | The **Simulations** track | Simulations section swatch, simulation chips, simulation Open buttons, simulation card hover border |
 | Magenta | **The live terminal** (anything that reads as an interactive session) | Terminal prompt `>`, blinking cursor, terminal glow, first window dot, active session indicator, the *tinkerers* tag |
 | Green | **Works now** (ready, passing, no hardware needed) | `demo mode` badge on every card, `OK` and `CRC OK` in terminal output, ok/win counts |
 
@@ -48,14 +49,15 @@ All colors are CSS custom properties in the `:root` block at the top of `index.h
 | `--magenta` | `#f472b6` | Terminal |
 | `--green` | `#4ade80` | Works now / demo mode |
 | `--yellow` | `#facc15` | Electronics lab track |
+| `--violet` | `#a78bfa` | Simulations track |
 
-Each accent also has a `-dim` variant at 12% opacity (`--cyan-dim`, `--magenta-dim`, `--green-dim`, `--yellow-dim`) used as the fill behind chips and tags. Chips use the dim fill with the full accent as text and no border.
+Each accent also has a `-dim` variant at 12% opacity (`--cyan-dim`, `--magenta-dim`, `--green-dim`, `--yellow-dim`, `--violet-dim`) used as the fill behind chips and tags. Chips use the dim fill with the full accent as text and no border.
 
 Terminal-only colors (background `#07090c`, text `#cbd3de`) are hard-coded in `.term` and `.term-body` because nothing else uses them.
 
 ## Adding or editing a tool card
 
-Cards are not written by hand. They are generated from two JavaScript arrays near the bottom of `index.html`: `wireless` and `lab`. To add a tool, add one object to the right array and nothing else.
+Cards are not written by hand. They are generated from three JavaScript arrays near the bottom of `index.html`: `wireless`, `lab` and `sim`. To add a tool, add one object to the right array and nothing else.
 
 ```javascript
 { slug: "telemetry-demo",          // repo name; builds both the Open and Source links
@@ -70,15 +72,17 @@ Field rules:
 - `teaches` starts with a bold 2–5 word phrase naming the concept, then one or two plain sentences. Keep it under 30 words so cards stay the same height.
 - `hw` is the count and board, using `×` (not `x`) and an en dash for ranges: `1–2 × XIAO ESP32-C3`. Add a sensor with `+`.
 - Order in the array is display order. Wireless cards are numbered automatically (`01`, `02`...), so keep them in teaching order.
-- Every card gets a `demo mode` badge automatically. If a tool has no simulator, add a `nodemo: true` field and a small `if` in `card()` to skip the badge; do not just leave a misleading badge.
+- Every card gets a `demo mode` badge automatically. If a tool has no simulator (or is nothing but a simulator), add `nodemo: true` to skip the badge; do not just leave a misleading badge.
+- `status` (optional) adds a plain gray chip, for example `status: "in testing"` while TAs or students are trying a tool out before a course uses it. Delete the field when the tool is ready; it stays gray because it is a note, not one of the accent meanings.
 - To remove a tool, delete its object. Do not comment it out and leave it; the repo list is the source of truth.
-- A track with one card renders it as a wide card (the `lab` array passes `wide = true`). Once a second lab tool exists, drop the `true` argument in the `lab.map(...)` line so it becomes a normal grid.
+- A track with one card renders it as a wide card (the `lab` array passes `wide = true`). Once a second lab tool exists, drop the `true` argument in the `lab.map(...)` line so it becomes a normal grid. The `sim` track has two cards and is a normal grid.
+- Only the wireless cards are numbered (they are a teaching sequence). Simulations pass `-1` as the index to `card()`, which leaves the number off; do the same for any track whose tools are independent.
 
 ## Adding a new track
 
 A track is a section of tools with its own accent. Adding one takes five edits, all in `index.html`:
 
-1. Pick an unused accent. Cyan and yellow are taken; green and magenta are reserved for status and terminal. Add a new pair to `:root`, for example `--orange: #fb923c;` and `--orange-dim: rgba(251, 146, 60, .12);`. Choose something that stays legible as text on `#14181e`.
+1. Pick an unused accent. Cyan, yellow and violet are taken; green and magenta are reserved for status and terminal. Add a new pair to `:root`, for example `--orange: #fb923c;` and `--orange-dim: rgba(251, 146, 60, .12);`. Choose something that stays legible as text on `#14181e`.
 2. Add the track's CSS by copying the four `.track-yellow` rules and renaming them `.track-orange`: section swatch, `.chip.hw`, `.btn.open` (with a dark text color), and `.card:hover` border.
 3. Add a `<section id="..." class="track-orange">` after the last track, with a `.sec-head` (h2 with swatch, one-sentence description) and an empty `<div class="grid" id="...-grid">`.
 4. Add a new array in the script and a matching `document.getElementById(...).innerHTML = ...` line.

@@ -46,6 +46,12 @@ const cards = [...document.querySelectorAll('a')].filter(a => /Open/.test(a.text
 check(cards.length >= 6, `${cards.length} "Open" buttons rendered`);
 const slugs = ['morse-key-demo', 'packet-inspector-demo', 'wireless-address-demo', 'telemetry-demo', 'rssi-demo', 'espsdr-demo'];
 for (const s of slugs) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
+for (const s of ['intro-emf-lab', 'signal-modulation-lab']) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
+const sims = [...document.querySelectorAll('#sim-grid .card')];
+check(sims.length === 2 && sims.every(c => !c.classList.contains('wide')), 'two simulation cards, in a normal grid');
+check(sims.every(c => !c.querySelector('.num-tag')), 'simulation cards are not numbered');
+const sml = sims.find(c => c.querySelector('a[href$="/signal-modulation-lab/"]'));
+check(sml && /in testing/.test(sml.textContent) && !sml.querySelector('.chip.demo'), 'the modulation lab shows "in testing" and no demo-mode chip');
 check(![...document.body.innerText.matchAll(/jammer/gi)].length, 'no card still says "jammer"');
 const term = document.querySelector('#term-body');
 check(term && term.textContent.trim().length > 0, 'the hero terminal shows a session');

@@ -322,7 +322,7 @@
   <section id="sim" class="track-violet">
     <div class="sec-head">
       <h2><span class="swatch"></span>Simulations</h2>
-      <p>No board required. Interactive physics that runs entirely in the page, for the concepts you can't put on a bench.</p>
+      <p>No board required. Interactive physics and signal processing that run entirely in the page, for the concepts you can't put on a bench.</p>
     </div>
     <div class="grid" id="sim-grid"></div>
   </section>
@@ -400,13 +400,16 @@
     { slug: "intro-emf-lab", name: "Intro EMF Lab",
       teaches: "<b>Fields you can poke.</b> Fourteen simulators for an intro electromagnetism course: Coulomb superposition, Gauss's law, dielectrics, capacitance, transmission lines, Biot–Savart, inductors and 2-D FDTD. Every number is reproducible from the page URL.",
       hw: "No hardware", nodemo: true },
+    { slug: "signal-modulation-lab", name: "Signals &amp; Modulation",
+      teaches: "<b>Modulation, AM to OFDM.</b> Demodulate AM and FM in noise, type a message into BPSK through 256-QAM, and watch GFSK, OFDM, LoRa and the FFT at work.",
+      hw: "No hardware", nodemo: true, status: "in testing" },
   ];
 
   function card(t, i, wide) {
     const inner = `
       <h3>${t.name}</h3>
       <p class="teaches">${t.teaches}</p>
-      <div class="chips"><span class="chip hw">${t.hw}</span>${t.nodemo ? "" : '<span class="chip demo">demo mode</span>'}</div>`;
+      <div class="chips"><span class="chip hw">${t.hw}</span>${t.nodemo ? "" : '<span class="chip demo">demo mode</span>'}${t.status ? `<span class="chip">${t.status}</span>` : ""}</div>`;
     const actions = `
       <div class="actions">
         <a class="btn sm open" href="${PAGES}${t.slug}/">Open ▶</a>
@@ -414,12 +417,13 @@
       </div>`;
     return wide
       ? `<article class="card wide"><div class="body">${inner}</div>${actions}</article>`
-      : `<article class="card"><span class="num-tag">${String(i + 1).padStart(2, "0")}</span>${inner}${actions}</article>`;
+      : `<article class="card">${i >= 0 ? `<span class="num-tag">${String(i + 1).padStart(2, "0")}</span>` : ""}${inner}${actions}</article>`;
   }
 
   document.getElementById("wireless-grid").innerHTML = wireless.map((t, i) => card(t, i)).join("");
   document.getElementById("lab-grid").innerHTML = lab.map((t, i) => card(t, i, true)).join("");
-  document.getElementById("sim-grid").innerHTML = sim.map((t, i) => card(t, i, true)).join("");
+  // two or more simulations: a normal grid, unnumbered (they are not a sequence like the wireless demos)
+  document.getElementById("sim-grid").innerHTML = sim.map((t) => card(t, -1)).join("");
 
   /* ---- cycling terminal ---- */
   const sessions = [

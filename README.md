@@ -14,6 +14,7 @@ bottom of `index.html`: `wireless` (the numbered demo cards), `lab` and `sim`
   teaches: '<b>Headline.</b> One or two sentences.',   // HTML allowed
   hw: 'What you plug in',
   nodemo: true,               // optional: hides the "demo mode" chip (no simulator)
+  status: 'in testing',       // optional: a plain gray chip; delete when the tool is ready
 }
 ```
 
