@@ -75,7 +75,7 @@ Field rules:
 - Every card gets a `demo mode` badge automatically. If a tool has no simulator (or is nothing but a simulator), add `nodemo: true` to skip the badge; do not just leave a misleading badge.
 - `status` (optional) adds a plain gray chip, for example `status: "in testing"` while TAs or students are trying a tool out before a course uses it. Delete the field when the tool is ready; it stays gray because it is a note, not one of the accent meanings.
 - To remove a tool, delete its object. Do not comment it out and leave it; the repo list is the source of truth.
-- A track with one card renders it as a wide card (the `lab` array passes `wide = true`). Once a second lab tool exists, drop the `true` argument in the `lab.map(...)` line so it becomes a normal grid. The `sim` track has two cards and is a normal grid.
+- A track with one card renders it as a wide card (the `lab` array passes `wide = true`). Once a second lab tool exists, drop the `true` argument in the `lab.map(...)` line so it becomes a normal grid. The `sim` track has three cards and is a normal grid.
 - Only the wireless cards are numbered (they are a teaching sequence). Simulations pass `-1` as the index to `card()`, which leaves the number off; do the same for any track whose tools are independent.
 
 ## Adding a new track
