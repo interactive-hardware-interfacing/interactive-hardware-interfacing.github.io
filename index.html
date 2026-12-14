@@ -379,6 +379,9 @@
     { slug: "wireless-address-demo", name: "Wireless Addressing",
       teaches: "<b>Unicast vs. broadcast.</b> Message one node or all of them; only the addressed LED responds. Switch to MAC unicast and the others never hear it, and the radio returns an ACK; a broadcast gets none.",
       hw: "4 × XIAO ESP32-C3" },
+    { slug: "bus-protocol-demo", name: "Bus Protocols",
+      teaches: "<b>Wired buses, bit by bit.</b> UART, I²C and SPI sent in slow motion on real pins; watch every start bit, address, ACK and chip select arrive, decoded.",
+      hw: "1 × XIAO ESP32-C3 + jumpers", status: "in testing" },
     { slug: "telemetry-demo", name: "Telemetry",
       teaches: "<b>Sensor data over the air.</b> An ultrasonic sensor streams distance to a second board; see the reading beside the raw bytes that carried it, decoded step by step.",
       hw: "2 × XIAO ESP32-C3 + HC-SR04" },
@@ -402,6 +405,9 @@
       hw: "No hardware", nodemo: true },
     { slug: "signal-modulation-lab", name: "Signals &amp; Modulation",
       teaches: "<b>Modulation, AM to OFDM.</b> Demodulate AM and FM in noise, type a message into BPSK through 256-QAM, and watch GFSK, OFDM, LoRa and the FFT at work.",
+      hw: "No hardware", nodemo: true, status: "in testing" },
+    { slug: "analog-circuits-lab", name: "Analog Circuits",
+      teaches: "<b>From AC to oscillation.</b> Rectifiers, regulators and a buck converter, RC and RLC filters, op-amps and comparators, and Hartley, Colpitts and Wien-bridge oscillators starting up.",
       hw: "No hardware", nodemo: true, status: "in testing" },
   ];
 
