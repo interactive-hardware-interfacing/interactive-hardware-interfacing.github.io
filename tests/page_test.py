@@ -48,7 +48,7 @@ const slugs = ['morse-key-demo', 'packet-inspector-demo', 'wireless-address-demo
 for (const s of slugs) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
 for (const s of ['intro-emf-lab', 'signal-modulation-lab', 'analog-circuits-lab']) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
 const sims = [...document.querySelectorAll('#sim-grid .card')];
-check(sims.length === 3 && sims.every(c => !c.classList.contains('wide')), 'three simulation cards, in a normal grid');
+check(sims.length === 4 && sims.every(c => !c.classList.contains('wide')), 'four simulation cards, in a normal grid');
 check(sims.every(c => !c.querySelector('.num-tag')), 'simulation cards are not numbered');
 const sml = sims.find(c => c.querySelector('a[href$="/signal-modulation-lab/"]'));
 check(sml && /in testing/.test(sml.textContent) && !sml.querySelector('.chip.demo'), 'the modulation lab shows "in testing" and no demo-mode chip');
