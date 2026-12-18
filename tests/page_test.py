@@ -46,14 +46,18 @@ const cards = [...document.querySelectorAll('a')].filter(a => /Open/.test(a.text
 check(cards.length >= 6, `${cards.length} "Open" buttons rendered`);
 const slugs = ['morse-key-demo', 'packet-inspector-demo', 'wireless-address-demo', 'bus-protocol-demo', 'telemetry-demo', 'rssi-demo', 'espsdr-demo'];
 for (const s of slugs) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
-for (const s of ['intro-emf-lab', 'signal-modulation-lab', 'analog-circuits-lab']) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
+for (const s of ['intro-emf-lab', 'signal-modulation-lab', 'analog-circuits-lab', 'digital-logic-lab', 'control-systems-lab', 'rf-propagation-lab']) check(cards.some(a => a.href.endsWith('/' + s + '/')), `${s} has an Open link`);
 const sims = [...document.querySelectorAll('#sim-grid .card')];
-check(sims.length === 4 && sims.every(c => !c.classList.contains('wide')), 'four simulation cards, in a normal grid');
+check(sims.length === 6 && sims.every(c => !c.classList.contains('wide')), 'six simulation cards, in a normal grid');
 check(sims.every(c => !c.querySelector('.num-tag')), 'simulation cards are not numbered');
 const sml = sims.find(c => c.querySelector('a[href$="/signal-modulation-lab/"]'));
 check(sml && /in testing/.test(sml.textContent) && !sml.querySelector('.chip.demo'), 'the modulation lab shows "in testing" and no demo-mode chip');
 const acl = sims.find(c => c.querySelector('a[href$="/analog-circuits-lab/"]'));
 check(acl && /in testing/.test(acl.textContent) && !acl.querySelector('.chip.demo'), 'the analog circuits lab shows "in testing" and no demo-mode chip');
+for (const s of ['digital-logic-lab', 'control-systems-lab']) {
+  const c = sims.find(x => x.querySelector(`a[href$="/${s}/"]`));
+  check(c && !/in testing/.test(c.textContent) && !c.querySelector('.chip.demo'), `${s} has no "in testing" chip and no demo-mode chip`);
+}
 const wl = [...document.querySelectorAll('#wireless-grid .card')];
 const bus = wl.findIndex(c => c.querySelector('a[href$="/bus-protocol-demo/"]')), tel = wl.findIndex(c => c.querySelector('a[href$="/telemetry-demo/"]'));
 check(bus >= 0 && bus === tel - 1 && wl[bus].querySelector('.chip.demo'), 'Bus Protocols sits just before Telemetry, with a demo-mode chip');
